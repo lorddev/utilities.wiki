@@ -29,8 +29,6 @@ public class Email : IMailDispatcher
             });
     }
 
-    #endregion
-
     public void AddRecipients(params string[] recipients)
     {
         recipients.ForEach(_recipients.Add);
@@ -41,7 +39,7 @@ public class Email : IMailDispatcher
         Subject = subject;
         Body = body;
         await Send();
-    }M
+    }
 }
 ```
 
