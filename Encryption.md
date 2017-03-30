@@ -27,11 +27,12 @@ public void MakeNewKeyAsString()
 
     builder.AppendLine("};");
 
-    Debug.Write(key.ToString());  // This should print out a string you can put in your code if you need to.
+    // This should print out a code snippet that you can copy and paste into your own code if you need to.
+    // Don't store it in a public repository, though!
+    Debug.Write(key.ToString());
 }
 ```
 
-Don't store it in a public repository, though.
 
 To-do: Add dependency injection to allow people to store their keys in an independent location and allow for discovery
 at runtime.
