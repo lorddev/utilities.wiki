@@ -1,5 +1,3 @@
-# Pagination extensions
-
 The `IPaginable` interface is useful for presenting data one page at a time. This is useful in APIs as well as
 database queries.
 
