@@ -1,5 +1,3 @@
-## Encryption
-
 Devlord.Utilities includes a port of an unmaintained open-source library called `Encryptamajig` as well as a few other
 encryption tools.
 
