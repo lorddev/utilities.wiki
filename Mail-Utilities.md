@@ -1,5 +1,3 @@
-## Mail Utilities
-
 Mail code is something you will have to rewrite on almost every application you work on. I've found it to be much
 more productive to just stick this in my utilities library and reuse it.
 
