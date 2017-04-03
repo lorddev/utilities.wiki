@@ -4,7 +4,8 @@ database queries.
 The core of this functionality can be seen in 3 extension methods:
 
 ```csharp
-public static IEnumerable<T> GetPage<T>(this IEnumerable<T> collection, int pageNumber, int pageSize)
+public static IEnumerable<T> GetPage<T>(this IEnumerable<T> collection, int pageNumber, 
+    int pageSize)
 {
     int skip = (pageNumber - 1) * pageSize;
     return collection.Skip(skip).Take(pageSize);
@@ -22,8 +23,8 @@ public static int GetPageCount(this IPaginable collection)
 }
 ```
 
-The `IPaginable` interface also enforces a data contract to force you to remember to provide the data in your APIs
-responses.
+The `IPaginable` interface also enforces a data contract to force you to remember to provide the 
+data in your API responses.
 
 ### Usage
 
@@ -44,6 +45,11 @@ public AddressCollection LoadActiveAddresses(int pageNumber, int pageSize)
     }
 
     return new AddressCollection
-        { TotalResults = total, PageNumber = pageNumber, PageSize = pageSize, Addresses = list };
+        { 
+            TotalResults = total, 
+            PageNumber = pageNumber, 
+            PageSize = pageSize, 
+            Addresses = list 
+        };
 }
 ```
