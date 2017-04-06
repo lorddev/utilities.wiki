@@ -43,33 +43,16 @@ public class Email : IMailDispatcher
 }
 ```
 
-`Mailbot` wants you to use an encrypted string in your web.config or app.config file for your SMTP passwords. Because storing cleartext
-passwords in your config files is a bad idea. For documentation on encrypting your password see the [Encryption] page.
+`Mailbot` wants you to use an encrypted string in your config file for your SMTP passwords. Because storing cleartext
+passwords in your config files is a bad idea. For documentation on encrypting your password see the [[Encryption]] page.
 
-To configure your SMTP settings, use the following configuration:
-
-```xml
-<configuration>
-  <configSections>
-    <sectionGroup name="applicationSettings" type="System.Configuration.ApplicationSettingsGroup, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-      <section name="Devlord.Utilities.Properties.Settings" type="System.Configuration.ClientSettingsSection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
-    </sectionGroup>
-  </configSections>
-  <applicationSettings>
-    <Devlord.Utilities.Properties.Settings>
-      <setting name="SmtpServer" serializeAs="String">
-        <value>email-smtp.us-east-1.amazonaws.com</value>
-      </setting>
-      <setting name="SmtpLogin" serializeAs="String">
-        <value>AKANOTREAL7KQR2OS</value>
-      </setting>
-      <setting name="SmtpPassword" serializeAs="String">
-        <value>k05VhhOHHBqFY6Yr8RzexvbQMMuxscp3pNotRealEitherLOL9UrQCie0++Vgdii8YYShyG71UPrVJLtiJJupJI0UHGqMGI=</value>
-      </setting>
-      <setting name="SmtpPort" serializeAs="String">
-        <value>587</value>
-      </setting>
-    </Devlord.Utilities.Properties.Settings>
+```javascript
+"devlord.utilities" : {
+    "SmtpServer" : "",
+    "SmtpLogin" : "",
+    "SmtpPassword" : "" // encrypted!
+    "SmtpPort" : ""
+}
 ```
 
 ### Mail Throttling
