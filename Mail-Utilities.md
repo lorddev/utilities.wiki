@@ -44,9 +44,12 @@ public class Email : IMailDispatcher
 ```
 
 `Mailbot` wants you to use an encrypted string in your config file for your SMTP passwords. Because storing cleartext
-passwords in your config files is a bad idea. For documentation on encrypting your password see the [[Encryption]] page.
+passwords in your config files is a bad idea. 
+* Create a test project and make a call to `Crypt.HideSecretPassword()` using the same byte array used in the Mailbot class.
+* Store the resulting encrypted password in the config file called `devlord.utilities.json`, set to "Copy If Newer" in your csproj. This way you don't end up storing your pw in cleartext. For more documentation on encryption see the [[Encryption]] page.
 
 ```javascript
+// devlord.utilities.json
 "devlord.utilities" : {
     "SmtpServer" : "",
     "SmtpLogin" : "",
