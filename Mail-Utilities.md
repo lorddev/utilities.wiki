@@ -2,45 +2,16 @@ Mail code is something you will have to rewrite on almost every application you 
 more productive to just stick this in my utilities library and reuse it.
 
 ```csharp
-public class Email : IMailDispatcher
-{
-    private readonly Botmail _botmail;
-
-    public Email()
+    var botMail = new Botmail
     {
-        _botmail = new Botmail { Addresser = "put@something.here", Ssl = true };
-    }
+        Addressees = new[] { "success@simulator.amazonses.com" },
+        Addresser = "***@***.**",
+        Subject = "Test subject",
+        Body = "Test body",
+        Ssl = true
+    };
 
-    public string Body { get; set; }
-
-    public ICollection<string> Recipients { get; set; } = new List<string>();
-
-    public string Subject { get; set; }
-
-    public async Task Send()
-    {
-        await Task.Factory.StartNew(
-            () =>
-            {
-                _botmail.Addressees = Recipients;
-                _botmail.Body = Body;
-                _botmail.Subject = Subject;
-                Mailbot.Instance.QueueMail(_botmail);
-            });
-    }
-
-    public void AddRecipients(params string[] recipients)
-    {
-        recipients.ForEach(_recipients.Add);
-    }
-
-    public async Task Send(string subject, string body)
-    {
-        Subject = subject;
-        Body = body;
-        await Send();
-    }
-}
+    await Mailbot.GetInstance("mail.google.com").QueueMail(botMail);
 ```
 
 `Mailbot` wants you to use an encrypted string in your config file for your SMTP passwords. Because storing cleartext
