@@ -12,4 +12,4 @@ public static void ForEach<T>(this IEnumerable<T> collection, Action<T> action)
 }
 ```
 
-Now if you refactor your code to use `IEnumerable<T>`, you don't have to rewrite all your loops. You're welcome!
+Now if you refactor your code to use `IEnumerable<T>`, you don't have to rewrite all your loops.
