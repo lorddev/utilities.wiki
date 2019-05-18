@@ -40,7 +40,7 @@ public AddressCollection LoadActiveAddresses(int pageNumber, int pageSize)
         var query = from a in context.Addresses where a.IsActive select a;
 
         total = query.Count();  // this makes one call to the database
-        var results = query.GetPage(pageNumber, pageSize);  // this gets one page of data
+        var results = query.GetPage(pageNumber, pageSize);  // gets one page of data
         list = results.ToList();
     }
 
