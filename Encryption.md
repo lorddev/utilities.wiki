@@ -27,8 +27,8 @@ public void MakeNewKeyAsString()
 
     builder.AppendLine("};");
 
-    // This should print out a code snippet that you can copy and paste into your own code if you need to.
-    // Don't store it in a public repository, though!
+    // This should print out a code snippet that you can copy and paste into your 
+    // own code if you need to. Don't store it in a public repository, though!
     Debug.Write(key.ToString());
 }
 ```
